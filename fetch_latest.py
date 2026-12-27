@@ -15,11 +15,15 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
 def parse_title(title, default_series=""):
     m = re.search(r"الحلقة\s*(\d+)", title)
     episode = int(m.group(1)) if m else ""
-    series = re.sub(r"^مسلسل\s+", "", title)
+    # قناة مخصصة لمسلسل واحد: اسم المسلسل ثابت مهما كان عنوان الفيديو،
+    # والعنوان نفسه هو خطاف الحلقة (عناوين «الفريق الأول» خطافات بلا رقم حلقة)
+    if default_series:
+        hook = title[m.end():].strip(" -–|") if m else title.strip(" -–|")
+        return default_series, episode, hook
+    series = re.sub(r"^(?:ملخص|أحداث)\s+", "", title)
+    series = re.sub(r"^مسلسل\s+", "", series)
     series = re.split(r"الحلقة\s*\d+", series)[0].strip(" -–|")
     hook = title[m.end():].strip(" -–|") if m else ""
-    if default_series and (not series or len(series) > 40):
-        series = default_series
     return series or "مسلسل هندي", episode, hook
 
 def fetch_channel(channel, eps, known):
