@@ -28,16 +28,18 @@ footer{text-align:center;padding:24px;color:#b9a8e3;border-top:1px solid #3a2766
 @media(max-width:560px){.card{flex-direction:column;align-items:stretch}.card img{width:100%}}
 """
 
-SLUGS = {"رحلة لاكشمي": "rihlat-lakshmi", "حياة قلبي": "hayat-qalbi", "بارينيتي": "parineetii"}
+SLUGS = {"رحلة لاكشمي": "rihlat-lakshmi", "حياة قلبي": "hayat-qalbi", "بارينيتي": "parineetii", "الفريق الأول": "alfareeq-alawal"}
 
 def slugify(ep):
     series = ep.get("series","episode")
     for ar, en in SLUGS.items():
         if ar in series:
-            return f"{en}-{ep.get('episode','')}-{ep['video_id']}.html"
+            num = f"-{ep['episode']}" if ep.get('episode') else ""
+            return f"{en}{num}-{ep['video_id']}.html"
     s = unicodedata.normalize("NFKD", series).encode("ascii","ignore").decode()
     s = re.sub(r"[^a-zA-Z0-9]+","-",s).strip("-").lower() or "episode"
-    return f"{s}-{ep.get('episode','')}-{ep['video_id']}.html"
+    num = f"-{ep['episode']}" if ep.get('episode') else ""
+    return f"{s}{num}-{ep['video_id']}.html"
 
 def esc(x): return html.escape(str(x), quote=True)
 
