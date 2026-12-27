@@ -42,7 +42,7 @@ def slugify(ep):
 def esc(x): return html.escape(str(x), quote=True)
 
 def head(title, desc, url, image, keywords, extra=""):
-    return f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+    return f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="google-site-verification" content="wBFg8TpW4XPWJ5yadsCkHSn428j08Sg089zSK38suoA" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <meta name="keywords" content="{esc(', '.join(keywords))}">
